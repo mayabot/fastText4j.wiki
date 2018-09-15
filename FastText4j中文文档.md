@@ -1,16 +1,16 @@
 ## FastText4j
 
-   Implementing Facebook's FastText with java. [Fasttext](https://github.com/facebookresearch/fastText/) is a library for text representation and classification by facebookresearch. It implements text classification and word embedding learning.
-   
-Features:
+   Facebook's FastText的Java版实现. [Fasttext](https://github.com/facebookresearch/fastText/) 是由facebook开发的词嵌入和文本分类算法库，原版采用C++实现。
 
- * Implementing with java(kotlin)
- * Well-designed API
- * Compatible with original C++ model file (include quantizer compression model)
- * Provides training api (almost the same performance)
- * Support for java file formats( can read file use mmap),read big model file with less memory
+特点:
+
+ * java实现
+ * 设计良好的API
+ * 兼容c++版本模型文件
+ * 提供训练和预测API
+ * 支持自定义java格式存储，支持mmap快速读取模型
  
-## Installing
+## 安装和使用
 
 ### Gradle
 ```
@@ -31,30 +31,29 @@ compile 'com.mayabot:fastText4j:1.2.2'
 ### 1. Train model
 ![GitHub](https://cdn.mayabot.com/nlp/wiki-images/fast_train.png "GitHub,Social Coding")
 
-- ModelName.sup supervised
-- ModelName.sg   skipgram
-- ModelName.cow cbow
+- ModelName.sup 有监督的文本分类
+- ModelName.sg   skipgram 词向量训练法
+- ModelName.cow cbow 词向量训练法
 
 ```java
-//Word representation learning
+//词向量训练
 FastText fastText = FastText.train(new File("train.data"), ModelName.sg);
 
-// Text classification
-
+// 文本分类训练
 FastText fastText = FastText.train(new File("train.data"), ModelName.sup);
 
 ```
 
 data.txt is also encoded in utf-8 with one sample each line. And it needs to do word spliting beforehand as well. There is a string starting with ```__label__``` in each line，representing the classifying target, such as ```__label__正面```. Each sample could have  multiple label. Through the attribute 'label' in TrainArgs, you can customise the head.
 
-### 2. save model
+### 2. 保存模型
 
 save model to java format
 ```java
 fastText.saveModel("path/data.model");
 ```
 
-### 3. load model
+### 3. 加载模型
 
 public Fasttext loadModel(String modelPath, boolean mmap)
 
@@ -67,7 +66,7 @@ FastText fastText = FastText.loadFasttextBinModel("path/wiki.bin")
 
 ```
 
-### 4. quantizer compression
+### 4. 乘积量化压缩
  FastText quantize(FastText fastText , int dsub=2, boolean qnorm=false)
 ```java
 //load from java format 
@@ -75,24 +74,24 @@ FastText quantizerFastText = FastText.quantize(fastText,2,false);
 ```
 
 
-### 5.Predict
+### 5.分类预测
 ```java
 //predict the result of a word
 List<FloatStringPair> predict = fastText.predict(Arrays.asList("fastText在预测标签时使用了非线性激活函数".split(" ")), 5);
 ```
 
-### 6.Nearest Neighbor Search
+### 6. 近邻搜索
 ```java
 List<FloatStringPair> predict = fastText.nearestNeighbor("中国",5);
 ```
 
-### 7.Analogies
+### 7.推导
 By giving three words A, B and C, return the nearest words in terms of semantic distance and their similarity list, under the condition of (A - B + C).
 ```java
 List<FloatStringPair> predict = fastText.analogies("国王","皇后","男",5);
 ```
 
-## Ag News example
+## Ag News 训练实例
 
 test agnews data set, train and predict by fastText4j
 
@@ -108,7 +107,7 @@ Result:
    rate 0.9064473684210527
 ```
 
-### Parameters of TrainArgs
+### TrainArgs 中的参数与原版语义相同
 
 The parameters is consistant with the C++ version :
 ```
