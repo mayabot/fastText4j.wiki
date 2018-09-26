@@ -10,6 +10,9 @@
  * 提供训练和预测API
  * 支持自定义java格式存储，支持mmap快速读取模型
  
+>如果你需要对中文进行分类，那么可以使用[Mynlp](https://github.com/mayabot/mynlp/wiki/classification)的API
+直接训练和预测，无需您提取做分词处理。
+
 ## 安装和使用
 
 ### Gradle
