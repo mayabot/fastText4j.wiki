@@ -11,7 +11,7 @@
  * 支持自定义java格式存储，支持mmap快速读取模型
  
 >如果你需要对中文进行分类，那么可以使用[Mynlp](https://github.com/mayabot/mynlp/wiki/classification)的API
-直接训练和预测，无需您提取做分词处理。
+直接训练和预测，无需您提前做分词处理。如果项目对您有帮助，感谢对两个项目进行Star，以示鼓励，谢谢。
 
 ## 安装和使用
 
