@@ -17,7 +17,7 @@
 
 ### Gradle
 ```
-compile 'com.mayabot:fastText4j:1.2.2'
+compile 'com.mayabot:fastText4j:1.2.3'
 ```
 
 ### Maven
@@ -25,7 +25,7 @@ compile 'com.mayabot:fastText4j:1.2.2'
 <dependency>
   <groupId>com.mayabot</groupId>
   <artifactId>fastText4j</artifactId>
-  <version>1.2.2</version>
+  <version>1.2.3</version>
 </dependency>
 ```
 
